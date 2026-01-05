@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Jeu de Lancer de Hache - Les Frères Jacks</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Écran d'accueil -->
+    <div id="welcome-screen" class="screen active">
+        <div class="logo-container">
+            <h1 class="game-title">LANCER DE HACHE</h1>
+            <p class="subtitle">Les Frères Jacks</p>
+        </div>
+        
+        <div class="welcome-content">
+            <p class="tagline">L'activité insolite pour tout le monde !</p>
+            <p class="instruction">Testez votre précision et gagnez des récompenses !</p>
+            
+            <div class="form-container">
+                <input type="text" id="player-name" placeholder="Votre prénom" maxlength="20">
+                <input type="email" id="player-email" placeholder="Votre email (pour recevoir votre récompense)">
+                <select id="player-city">
+                    <option value="">Choisissez votre ville</option>
+                    <option value="bordeaux">Bordeaux</option>
+                    <option value="rennes">Rennes</option>
+                    <option value="nantes">Nantes</option>
+                    <option value="angers">Angers</option>
+                </select>
+            </div>
+            
+            <button class="btn-primary" onclick="startGame()">JOUER 🪓</button>
+            
+            <div class="info-box">
+                <p><strong>Comment jouer :</strong></p>
+                <p>• Cliquez/Tapez pour lancer la hache</p>
+                <p>• Visez le centre de la cible</p>
+                <p>• 5 lancers pour faire le meilleur score</p>
+                <p>• Gagnez des récompenses selon votre score !</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Écran de jeu -->
+    <div id="game-screen" class="screen">
+        <div class="game-header">
+            <div class="score-info">
+                <span class="label">Score:</span>
+                <span id="current-score" class="value">0</span>
+            </div>
+            <div class="throws-info">
+                <span class="label">Lancers:</span>
+                <span id="throws-left" class="value">5</span>/5
+            </div>
+        </div>
+
+        <div class="game-container">
+            <canvas id="game-canvas"></canvas>
+            <div id="hit-feedback" class="hit-feedback"></div>
+        </div>
+
+        <div class="game-footer">
+            <button id="throw-btn" class="btn-throw" onclick="throwAxe()">LANCER 🪓</button>
+        </div>
+    </div>
+
+    <!-- Écran de résultats -->
+    <div id="results-screen" class="screen">
+        <div class="results-container">
+            <h2 class="results-title">Résultat Final</h2>
+            
+            <div class="final-score">
+                <span class="score-label">Votre Score</span>
+                <span id="final-score" class="score-value">0</span>
+                <span class="score-max">/ 250</span>
+            </div>
+
+            <div id="reward-section" class="reward-section">
+                <!-- Récompense dynamique -->
+            </div>
+
+            <div class="player-info">
+                <p id="player-name-display"></p>
+            </div>
+
+            <div class="cta-section">
+                <h3>Envie de le faire en vrai ?</h3>
+                <a href="https://www.lesfreresjacks.fr" target="_blank" class="btn-primary">RÉSERVER UNE SESSION</a>
+                <button class="btn-secondary" onclick="shareScore()">PARTAGER MON SCORE</button>
+                <button class="btn-secondary" onclick="resetGame()">REJOUER</button>
+            </div>
+
+            <div class="leaderboard">
+                <h4>Meilleurs Scores du Jour</h4>
+                <div id="leaderboard-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
